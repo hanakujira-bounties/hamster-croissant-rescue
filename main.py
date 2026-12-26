@@ -371,7 +371,7 @@ def flour(cv):
 
 
 # croissant, in its own coordinates, then tipped toward the drop
-CX, CY, TILT = 678, 472, 12.0
+CX, CY, TILT = 682, 476, 18.0
 
 
 def T(pts, ox=CX, oy=CY):
@@ -402,8 +402,11 @@ def croissant(cv):
     whole = union(*shapes)
     # shadow on the counter (only where there is counter)
     board = cv.poly([(0, 548), (EDGE - 14, 548), (EDGE + 22, 668), (0, 668)])
-    for rx, a in ((300, 0.14), (260, 0.16), (215, 0.2)):
-        cv.paint(inter(cv.poly(ellipse(650, 612, rx, rx * 0.13)), board), (84, 42, 22), a)
+    # wide and faint under the lifted end, dark where it rests on the brink
+    for rx, a in ((200, 0.12), (160, 0.14), (115, 0.16)):
+        cv.paint(inter(cv.poly(ellipse(585, 622, rx, rx * 0.15)), board), (84, 42, 22), a)
+    for rx, a in ((90, 0.25), (58, 0.3)):
+        cv.paint(inter(cv.poly(ellipse(714, 612, rx, rx * 0.2)), board), (70, 34, 18), a)
     cv.paint(stroke(cv, T(spline(SEGMENTS[0][0])), 10, True), INK)
     for (outline, lines), shape in zip(SEGMENTS, shapes):
         pts = T(spline(outline))
@@ -437,7 +440,7 @@ def flakes(cv):
     """Crumbs tumbling over the brink."""
     rng = random.Random(21)
     for x, y, r in ((842, 636, 11), (878, 668, 8), (850, 706, 6), (912, 702, 10),
-                    (886, 742, 5), (975, 700, 6), (788, 650, 9),
+                    (886, 742, 5), (932, 746, 7), (788, 650, 9),
                     (774, 712, 6), (800, 752, 4)):
         pts = [(x + r * (0.7 + rng.random() * 0.6) * math.cos(a),
                 y + r * (0.5 + rng.random() * 0.5) * math.sin(a))
@@ -521,12 +524,9 @@ def hamster(cv):
     cv.paint(inter(face, head), CREAM)
     cv.paint(minus(head, shift(head, 10, -12)), (150, 72, 36), 0.25)
     cv.paint(minus(head, shift(head, -6, 9)), (255, 208, 140), 0.7)
-    # eyes screwed shut  > <
-    for pts in (((-12, -30), (12, -16), (-14, -6)), ((74, -36), (52, -20), (76, -12))):
-        cv.paint(stroke(cv, R(list(pts)), 8.5), INK)
-    # fierce little brows
-    cv.paint(stroke(cv, R([(-24, -52), (12, -40)]), 7, taper=False), INK)
-    cv.paint(stroke(cv, R([(48, -47), (78, -59)]), 7), INK)
+    # eyes screwed shut  > <  (no brows: the two chevrons read better alone)
+    for pts in (((-16, -36), (12, -20), (-18, -7)), ((76, -42), (50, -24), (78, -13))):
+        cv.paint(stroke(cv, R(list(pts)), 9.5), INK)
     # blush
     for x, y, rx in ((-28, 16, 22), (76, 12, 14)):
         for f, a in ((1.0, 0.4), (0.65, 0.45)):
@@ -582,8 +582,8 @@ def effects(cv):
     for x, y, r in ((326, 640, 17), (350, 648, 12), (318, 654, 11)):
         cv.paint(cv.poly(ellipse(x, y, r, r * 0.75)), (255, 244, 224), 0.75)
     # shudder lines where the croissant teeters
-    for r, a0, a1 in ((34, -15, 75), (54, -5, 66)):
-        arc = [(964 + r * math.cos(math.radians(a)), 642 + r * math.sin(math.radians(a)))
+    for r, a0, a1 in ((26, -30, 60), (46, -20, 52)):
+        arc = [(944 + r * math.cos(math.radians(a)), 674 + r * math.sin(math.radians(a)))
                for a in range(a0, a1 + 1, 7)]
         cv.paint(stroke(cv, arc, 9, taper=True), INK)
         cv.paint(stroke(cv, arc, 4, taper=True), (255, 248, 230))
